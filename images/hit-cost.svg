@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="334" viewBox="0 0 1010 334" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="333" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30" y="36" font-size="16" fill="#1f2328" font-weight="700" text-anchor="start">Where a cache hit's time goes (one reader, ns, approximate)</text>
+<text x="218" y="94" font-size="13.5" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">:ets.lookup/2</text>
+<rect x="230.0" y="76" width="429.2" height="28" fill="#8c959f" stroke="#ffffff" stroke-width="1"/>
+<text x="444.609375" y="95" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">ETS lookup</text>
+<text x="667.21875" y="95" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">≈205 ns  (1.00×)</text>
+<text x="218" y="146" font-size="13.5" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine, unbounded</text>
+<rect x="230.0" y="128" width="429.2" height="28" fill="#8c959f" stroke="#ffffff" stroke-width="1"/>
+<text x="444.609375" y="147" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">ETS lookup</text>
+<rect x="659.2" y="128" width="33.5" height="28" fill="#c9932a" stroke="#ffffff" stroke-width="1"/>
+<rect x="692.7" y="128" width="50.2" height="28" fill="#c65a3a" stroke="#ffffff" stroke-width="1"/>
+<rect x="743.0" y="128" width="39.8" height="28" fill="#d8dee4" stroke="#ffffff" stroke-width="1"/>
+<text x="790.75" y="147" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">≈264 ns  (1.29×)</text>
+<text x="218" y="198" font-size="13.5" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine, bounded</text>
+<rect x="230.0" y="180" width="429.2" height="28" fill="#8c959f" stroke="#ffffff" stroke-width="1"/>
+<text x="444.609375" y="199" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">ETS lookup</text>
+<rect x="659.2" y="180" width="33.5" height="28" fill="#c9932a" stroke="#ffffff" stroke-width="1"/>
+<rect x="692.7" y="180" width="14.7" height="28" fill="#7a5230" stroke="#ffffff" stroke-width="1"/>
+<rect x="707.4" y="180" width="52.3" height="28" fill="#0b7285" stroke="#ffffff" stroke-width="1"/>
+<rect x="759.7" y="180" width="48.2" height="28" fill="#66b8c4" stroke="#ffffff" stroke-width="1"/>
+<rect x="807.9" y="180" width="27.2" height="28" fill="#d8dee4" stroke="#ffffff" stroke-width="1"/>
+<text x="843.09375" y="199" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">≈289 ns  (1.41×)</text>
+<rect x="230" y="229" width="14" height="14" rx="2" fill="#c9932a"/>
+<text x="250" y="241" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">config (persistent_term)</text>
+<rect x="444.0" y="229" width="14" height="14" rx="2" fill="#c65a3a"/>
+<text x="464.0" y="241" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">hit counter (:counters)</text>
+<rect x="651.0" y="229" width="14" height="14" rx="2" fill="#7a5230"/>
+<text x="671.0" y="241" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">scheduler id</text>
+<rect x="781.0" y="229" width="14" height="14" rx="2" fill="#0b7285"/>
+<text x="801.0" y="241" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">claim tail (atomics add_get)</text>
+<rect x="230" y="251" width="14" height="14" rx="2" fill="#66b8c4"/>
+<text x="250" y="263" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">write slot (atomics put)</text>
+<rect x="444.0" y="251" width="14" height="14" rx="2" fill="#d8dee4"/>
+<text x="464.0" y="263" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">call + match</text>
+<text x="30" y="296" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Measured one operation at a time on the development laptop; Benchee runs put the bounded hit at 1.4–1.6× ETS at p50.</text>
+<text x="30" y="314" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">A bounded hit counts itself through the read buffer's tail, so it skips the :counters op an unbounded hit pays.</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="590" viewBox="0 0 1010 590" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="589" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="30" y="190" width="200" height="190" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="130" y="218" font-size="16" fill="#1f2328" font-weight="700" text-anchor="middle">Caller processes</text>
+<text x="130" y="252" font-size="13" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">get/2</text>
+<text x="130" y="278" font-size="13" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">put/4 · delete/2</text>
+<text x="130" y="304" font-size="13" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">fetch/3 (loader)</text>
+<text x="130" y="350" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">any number, on</text>
+<text x="130" y="366" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">any scheduler</text>
+<rect x="30" y="430" width="200" height="72" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="130" y="456" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">persistent_term</text>
+<text x="130" y="478" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">%Config{}, written once</text>
+<text x="130" y="494" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">read on every call</text>
+<path d="M130,382 L130,426" fill="none" stroke="#59636e" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="330" y="36" width="350" height="118" rx="10" fill="#e3f4f6" stroke="#0b7285" stroke-width="1.5"/>
+<text x="505" y="64" font-size="16" fill="#1f2328" font-weight="700" text-anchor="middle">Entries table</text>
+<text x="505" y="86" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">public ETS :set · read_concurrency</text>
+<text x="505" y="116" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{key, value, id, weight,</text>
+<text x="505" y="134" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"> written_at, expires_at}</text>
+<rect x="330" y="214" width="350" height="132" rx="10" fill="#ffffff" stroke="#0b7285" stroke-width="1.5"/>
+<text x="505" y="240" font-size="16" fill="#1f2328" font-weight="700" text-anchor="middle">Read buffer</text>
+<text x="505" y="260" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">lossy · one ring per scheduler · :atomics</text>
+<text x="350" y="288" font-size="11" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">s1</text>
+<rect x="372" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="393" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="414" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="435" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="456" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="477" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="498" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="519" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="540" y="276" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="561" y="276" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="582" y="276" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="603" y="276" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="624" y="276" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="645" y="276" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<text x="350" y="308" font-size="11" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">s2</text>
+<rect x="372" y="296" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="393" y="296" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="414" y="296" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="435" y="296" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="456" y="296" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="477" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="498" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="519" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="540" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="561" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="582" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="603" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="624" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="645" y="296" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<text x="350" y="328" font-size="11" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">s3</text>
+<rect x="372" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="393" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="414" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="435" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="456" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="477" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="498" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="519" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="540" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="561" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="582" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="603" y="316" width="18" height="14" rx="2" fill="#66b8c4" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="624" y="316" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="645" y="316" width="18" height="14" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+<rect x="330" y="404" width="350" height="98" rx="10" fill="#ffffff" stroke="#c9932a" stroke-width="1.5"/>
+<text x="505" y="432" font-size="16" fill="#1f2328" font-weight="700" text-anchor="middle">Write events</text>
+<text x="505" y="452" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">lossless · Erlang messages</text>
+<text x="505" y="470" font-size="12" fill="#1f2328" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{:put, key, id, …}  {:removed, key, id}</text>
+<text x="505" y="490" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">callers block above write_hwm (1024)</text>
+<rect x="760" y="120" width="220" height="382" rx="10" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="870" y="148" font-size="16" fill="#1f2328" font-weight="700" text-anchor="middle">Maintenance process</text>
+<text x="870" y="167" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">one GenServer per cache</text>
+<rect x="776" y="186" width="188" height="88" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="870" y="212" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle">Policy · W-TinyLFU</text>
+<text x="870" y="236" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">window · probation ·</text>
+<text x="870" y="254" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">protected (private ETS)</text>
+<rect x="776" y="288" width="188" height="88" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="870" y="314" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle">Frequency sketch</text>
+<text x="870" y="338" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">4-bit count-min</text>
+<text x="870" y="356" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">in :atomics</text>
+<rect x="776" y="390" width="188" height="88" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="870" y="416" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle">Expiry index</text>
+<text x="870" y="440" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">ordered_set of</text>
+<text x="870" y="458" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">{expires_at, key}</text>
+<path d="M232,226 C280,226 280,100 326,100" fill="none" stroke="#0b7285" stroke-width="2.4" marker-end="url(#aht)"/>
+<text x="236" y="118" font-size="12" fill="#0b7285" font-weight="600" text-anchor="start">lookup /</text>
+<text x="236" y="133" font-size="12" fill="#0b7285" font-weight="600" text-anchor="start">insert</text>
+<path d="M232,280 L326,280" fill="none" stroke="#0b7285" stroke-width="2.4" marker-end="url(#aht)"/>
+<text x="240" y="271" font-size="12" fill="#0b7285" font-weight="600" text-anchor="start">record id</text>
+<path d="M232,340 C280,340 280,452 326,452" fill="none" stroke="#c9932a" stroke-width="2.0" marker-end="url(#ah)"/>
+<text x="240" y="478" font-size="12" fill="#9a6b12" font-weight="600" text-anchor="start">write:</text>
+<text x="240" y="493" font-size="12" fill="#9a6b12" font-weight="600" text-anchor="start">send event</text>
+<path d="M682,280 L756,280" fill="none" stroke="#59636e" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="719" y="270" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">drain</text>
+<path d="M682,452 L756,452" fill="none" stroke="#59636e" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="719" y="442" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">apply</text>
+<path d="M820,118 C820,70 740,70 684,80" fill="none" stroke="#59636e" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="5 4"/>
+<text x="760" y="52" font-size="12" fill="#59636e" font-weight="normal" text-anchor="middle">evict / expire</text>
+<text x="760" y="67" font-size="11" fill="#59636e" font-weight="normal" text-anchor="middle">(delete exact version)</text>
+<line x1="330" y1="534" x2="362" y2="534" stroke="#0b7285" stroke-width="2.4"/>
+<text x="370" y="538" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">caller's hot path (a hit never writes to ETS)</text>
+<line x1="690" y1="534" x2="722" y2="534" stroke="#59636e" stroke-width="1.8"/>
+<text x="730" y="538" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">amortized, off the hot path</text>
+<text x="30" y="538" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Owner process holds every table</text>
+<text x="30" y="554" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">and atomics array: a maintenance</text>
+<text x="30" y="570" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">crash loses no data.</text>
+</svg>

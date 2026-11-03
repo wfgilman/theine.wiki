@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="520" viewBox="0 0 1010 520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="519" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30" y="36" font-size="16" fill="#1f2328" font-weight="700" text-anchor="start">Hit rate: LRU vs theine (W-TinyLFU, adaptive window)</text>
+<circle cx="37" cy="62" r="6" fill="#8c959f"/>
+<text x="50" y="66" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">LRU</text>
+<circle cx="108.9" cy="62" r="7" fill="#0b7285"/>
+<text x="121.9" y="66" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">theine (default, adaptive)</text>
+<circle cx="348.7" cy="62" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<text x="361.7" y="66" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">theine_static (fixed 1% window)</text>
+<text x="30" y="111" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">OLTP</text>
+<text x="196" y="111" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1,000</text>
+<line x1="430.0" y1="106" x2="476.5" y2="106" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="430.0" cy="106" r="6" fill="#8c959f"/>
+<circle cx="447.9" cy="106" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="476.5" cy="106" r="6" fill="#0b7285"/>
+<text x="490.459" y="111" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+6.9 pts</text>
+<text x="30" y="141" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="141" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2,000</text>
+<line x1="494.5" y1="136" x2="514.4" y2="136" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="494.5" cy="136" r="6" fill="#8c959f"/>
+<circle cx="490.7" cy="136" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="514.4" cy="136" r="6" fill="#0b7285"/>
+<text x="528.448" y="141" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+3.0 pts</text>
+<text x="30" y="171" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="171" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5,000</text>
+<line x1="569.5" y1="166" x2="579.6" y2="166" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="569.5" cy="166" r="6" fill="#8c959f"/>
+<circle cx="561.1" cy="166" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="579.6" cy="166" r="6" fill="#0b7285"/>
+<text x="593.5719999999999" y="171" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+1.5 pts</text>
+<line x1="30" y1="182" x2="980" y2="182" stroke="#d0d7de"/>
+<text x="30" y="201" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">DS1</text>
+<text x="196" y="201" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1M</text>
+<line x1="230.7" y1="196" x2="304.7" y2="196" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="230.7" cy="196" r="6" fill="#8c959f"/>
+<circle cx="307.8" cy="196" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="304.7" cy="196" r="6" fill="#0b7285"/>
+<text x="321.753" y="201" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+11.1 pts</text>
+<text x="30" y="231" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="231" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4M</text>
+<line x1="345.6" y1="226" x2="517.4" y2="226" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="345.6" cy="226" r="6" fill="#8c959f"/>
+<circle cx="517.6" cy="226" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="517.4" cy="226" r="6" fill="#0b7285"/>
+<text x="531.597" y="231" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+25.6 pts</text>
+<text x="30" y="261" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="261" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8M</text>
+<line x1="498.3" y1="256" x2="682.0" y2="256" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="498.3" cy="256" r="6" fill="#8c959f"/>
+<circle cx="682.0" cy="256" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="682.0" cy="256" r="6" fill="#0b7285"/>
+<text x="696.015" y="261" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+27.4 pts</text>
+<line x1="30" y1="272" x2="980" y2="272" stroke="#d0d7de"/>
+<text x="30" y="291" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">S3</text>
+<text x="196" y="291" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">100k</text>
+<line x1="225.6" y1="286" x2="288.6" y2="286" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="225.6" cy="286" r="6" fill="#8c959f"/>
+<circle cx="290.3" cy="286" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="288.6" cy="286" r="6" fill="#0b7285"/>
+<text x="304.33299999999997" y="291" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+9.4 pts</text>
+<text x="30" y="321" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="321" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">400k</text>
+<line x1="290.7" y1="316" x2="495.4" y2="316" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="290.7" cy="316" r="6" fill="#8c959f"/>
+<circle cx="493.5" cy="316" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="495.4" cy="316" r="6" fill="#0b7285"/>
+<text x="509.42" y="321" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+30.6 pts</text>
+<line x1="30" y1="332" x2="980" y2="332" stroke="#d0d7de"/>
+<text x="30" y="351" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">P3</text>
+<text x="196" y="351" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">50k</text>
+<line x1="256.0" y1="346" x2="382.4" y2="346" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="256.0" cy="346" r="6" fill="#8c959f"/>
+<circle cx="387.1" cy="346" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="382.4" cy="346" r="6" fill="#0b7285"/>
+<text x="401.148" y="351" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+18.9 pts</text>
+<line x1="30" y1="362" x2="980" y2="362" stroke="#d0d7de"/>
+<text x="30" y="381" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">loop</text>
+<text x="196" y="381" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1,000</text>
+<line x1="210.0" y1="376" x2="603.1" y2="376" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="210.0" cy="376" r="6" fill="#8c959f"/>
+<circle cx="607.2" cy="376" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="603.1" cy="376" r="6" fill="#0b7285"/>
+<text x="621.243" y="381" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+58.7 pts</text>
+<line x1="30" y1="392" x2="980" y2="392" stroke="#d0d7de"/>
+<text x="30" y="411" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start">zipf</text>
+<text x="196" y="411" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10k</text>
+<line x1="589.3" y1="406" x2="639.0" y2="406" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="589.3" cy="406" r="6" fill="#8c959f"/>
+<circle cx="641.9" cy="406" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="639.0" cy="406" r="6" fill="#0b7285"/>
+<text x="655.882" y="411" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+7.4 pts</text>
+<text x="30" y="441" font-size="13" fill="#1f2328" font-weight="700" text-anchor="start"></text>
+<text x="196" y="441" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">100k</text>
+<line x1="721.9" y1="436" x2="744.1" y2="436" stroke="#66b8c4" stroke-width="4"/>
+<circle cx="721.9" cy="436" r="6" fill="#8c959f"/>
+<circle cx="744.3" cy="436" r="7" fill="none" stroke="#7a5230" stroke-width="2"/>
+<circle cx="744.1" cy="436" r="6" fill="#0b7285"/>
+<text x="758.2579999999999" y="441" font-size="12" fill="#0b7285" font-weight="700" text-anchor="start">+3.3 pts</text>
+<line x1="210.0" y1="90" x2="210.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="210.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0%</text>
+<line x1="344.0" y1="90" x2="344.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="344.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">20%</text>
+<line x1="478.0" y1="90" x2="478.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="478.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">40%</text>
+<line x1="612.0" y1="90" x2="612.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="612.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">60%</text>
+<line x1="746.0" y1="90" x2="746.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="746.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">80%</text>
+<line x1="880.0" y1="90" x2="880.0" y2="456" stroke="#d0d7de" stroke-dasharray="2 3"/>
+<text x="880.0" y="474" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">100%</text>
+<text x="30" y="502" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Trace replays with maintenance driven synchronously, so every row is deterministic. Points = gain of theine over LRU.</text>
+</svg>

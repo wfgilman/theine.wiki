@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="560" viewBox="0 0 1010 560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="559" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30" y="40" font-size="14" fill="#59636e" font-weight="normal" text-anchor="start">One ring per scheduler (default 64 slots; 16 drawn). A hit writes the entry's integer id;</text>
+<text x="30" y="60" font-size="14" fill="#59636e" font-weight="normal" text-anchor="start">the maintenance process later reads every slot between head and tail.</text>
+<text x="36" y="122" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="start">process on scheduler 1</text>
+<text x="36" y="140" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">→ stripe 1</text>
+<rect x="250" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="284" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="318" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="352" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="386" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="420" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="454" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="488" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="522" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="556" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="590" y="108" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="624" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="658" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="692" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="726" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="760" y="108" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="367" y="158" font-size="11" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">head</text>
+<text x="639" y="104" font-size="11" fill="#0b7285" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tail</text>
+<text x="36" y="192" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="start">process on scheduler 2</text>
+<text x="36" y="210" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">→ stripe 2</text>
+<rect x="250" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="284" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="318" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="352" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="386" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="420" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="454" y="178" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="488" y="178" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="522" y="178" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="556" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="590" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="624" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="658" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="692" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="726" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="760" y="178" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="469" y="228" font-size="11" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">head</text>
+<text x="571" y="174" font-size="11" fill="#0b7285" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tail</text>
+<text x="36" y="262" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="start">process on scheduler 3</text>
+<text x="36" y="280" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">→ stripe 3</text>
+<rect x="250" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="284" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="318" y="248" width="30" height="30" rx="3" fill="url(#hatch)" stroke="#d0d7de" stroke-width="1"/>
+<rect x="352" y="248" width="30" height="30" rx="3" fill="url(#hatch)" stroke="#d0d7de" stroke-width="1"/>
+<rect x="386" y="248" width="30" height="30" rx="3" fill="url(#hatch)" stroke="#d0d7de" stroke-width="1"/>
+<rect x="420" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="454" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="488" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="522" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="556" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="590" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="624" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="658" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="692" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="726" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<rect x="760" y="248" width="30" height="30" rx="3" fill="#66b8c4" stroke="#d0d7de" stroke-width="1"/>
+<text x="435" y="298" font-size="11" fill="#59636e" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">head</text>
+<text x="435" y="244" font-size="11" fill="#0b7285" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tail</text>
+<text x="36" y="332" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="start">process on scheduler 4</text>
+<text x="36" y="350" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">→ stripe 4</text>
+<rect x="250" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="284" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="318" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="352" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="386" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="420" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="454" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="488" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="522" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="556" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="590" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="624" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="658" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="692" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="726" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<rect x="760" y="318" width="30" height="30" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="265" y="368" font-size="11" fill="#59636e" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">head = tail (empty)</text>
+<rect x="812" y="252" width="16" height="16" rx="2" fill="url(#hatch)" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="834" y="265" font-size="12" fill="#c65a3a" font-weight="600" text-anchor="start">ring full: newer reads</text>
+<text x="812" y="283" font-size="12" fill="#c65a3a" font-weight="normal" text-anchor="start">overwrote undrained ones</text>
+<text x="812" y="299" font-size="12" fill="#c65a3a" font-weight="normal" text-anchor="start">(dropped samples, by design)</text>
+<rect x="30" y="412" width="950" height="128" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="50" y="440" font-size="14" fill="#1f2328" font-weight="700" text-anchor="start">What a hit does (at most three atomics ops, never blocks, never loops)</text>
+<text x="54" y="466" font-size="12.5" fill="#0b7285" font-weight="700" text-anchor="start">1</text>
+<text x="72" y="466" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">s = scheduler_id − 1 (mod stripes)</text>
+<text x="440" y="466" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">picks the stripe; no thread-local hash needed</text>
+<text x="54" y="485" font-size="12.5" fill="#0b7285" font-weight="700" text-anchor="start">2</text>
+<text x="72" y="485" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">t = :atomics.add_get(tail) − 1</text>
+<text x="440" y="485" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">claims a sequence number; the tails double as the hit counter</text>
+<text x="54" y="504" font-size="12.5" fill="#0b7285" font-weight="700" text-anchor="start">3</text>
+<text x="72" y="504" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">:atomics.put(slot t mod 64, id)</text>
+<text x="440" y="504" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">records the access; ids are integers, so :atomics can hold them</text>
+<text x="54" y="523" font-size="12.5" fill="#0b7285" font-weight="700" text-anchor="start">4</text>
+<text x="72" y="523" font-size="12.5" fill="#1f2328" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">every 32nd t: CAS drain flag, send :drain</text>
+<text x="440" y="523" font-size="12.5" fill="#59636e" font-weight="normal" text-anchor="start">at most one drain message is ever in flight</text>
+</svg>

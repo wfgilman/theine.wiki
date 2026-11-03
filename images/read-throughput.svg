@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="482" viewBox="0 0 1010 482" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="481" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30" y="36" font-size="16" fill="#1f2328" font-weight="700" text-anchor="start">Read throughput relative to raw :ets.lookup/2 (4 readers, Zipf keys, 3-tuple values)</text>
+<text x="30" y="86" font-size="13" fill="#59636e" font-weight="700" text-anchor="start">n = 1,000 keys</text>
+<text x="210" y="111" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ets</text>
+<rect x="220" y="99" width="636.4" height="17" rx="3" fill="#8c959f"/>
+<text x="862.3636363636363" y="112" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">1.00×</text>
+<text x="210" y="137" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine_unbounded</text>
+<rect x="220" y="125" width="451.8" height="17" rx="3" fill="#66b8c4"/>
+<text x="677.8181818181818" y="138" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.71×</text>
+<text x="210" y="163" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine</text>
+<rect x="220" y="151" width="375.5" height="17" rx="3" fill="#0b7285"/>
+<text x="601.4545454545455" y="164" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.59×</text>
+<text x="210" y="189" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cachex</text>
+<rect x="220" y="177" width="190.9" height="17" rx="3" fill="#c9932a"/>
+<text x="416.9090909090909" y="190" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.30×</text>
+<text x="210" y="215" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nebulex</text>
+<rect x="220" y="203" width="57.3" height="17" rx="3" fill="#c65a3a"/>
+<text x="283.27272727272725" y="216" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.09×</text>
+<text x="30" y="242" font-size="13" fill="#59636e" font-weight="700" text-anchor="start">n = 1,000,000 keys</text>
+<text x="210" y="267" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ets</text>
+<rect x="220" y="255" width="636.4" height="17" rx="3" fill="#8c959f"/>
+<text x="862.3636363636363" y="268" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">1.00×</text>
+<text x="210" y="293" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine_unbounded</text>
+<rect x="220" y="281" width="458.2" height="17" rx="3" fill="#66b8c4"/>
+<text x="684.1818181818181" y="294" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.72×</text>
+<text x="210" y="319" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine</text>
+<rect x="220" y="307" width="400.9" height="17" rx="3" fill="#0b7285"/>
+<text x="626.9090909090909" y="320" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.63×</text>
+<text x="210" y="345" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cachex</text>
+<rect x="220" y="333" width="216.4" height="17" rx="3" fill="#c9932a"/>
+<text x="442.3636363636364" y="346" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.34×</text>
+<text x="210" y="371" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nebulex</text>
+<rect x="220" y="359" width="63.6" height="17" rx="3" fill="#c65a3a"/>
+<text x="289.6363636363636" y="372" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.10×</text>
+<line x1="220.0" y1="70" x2="220.0" y2="388" stroke="#d0d7de" stroke-width="1"/>
+<text x="220.0" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0×</text>
+<line x1="379.1" y1="70" x2="379.1" y2="388" stroke="#d0d7de" stroke-width="1"/>
+<text x="379.09090909090907" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0.25×</text>
+<line x1="538.2" y1="70" x2="538.2" y2="388" stroke="#d0d7de" stroke-width="1"/>
+<text x="538.1818181818181" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0.5×</text>
+<line x1="697.3" y1="70" x2="697.3" y2="388" stroke="#d0d7de" stroke-width="1"/>
+<text x="697.2727272727273" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0.75×</text>
+<line x1="856.4" y1="70" x2="856.4" y2="388" stroke="#d0d7de" stroke-width="1"/>
+<text x="856.3636363636363" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">1×</text>
+<line x1="633.6" y1="62" x2="633.6" y2="388" stroke="#7a5230" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="637.6363636363636" y="58" font-size="11.5" fill="#7a5230" font-weight="600" text-anchor="start">A2 target 0.65×</text>
+<text x="30" y="432" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Development laptop (i5-5257U, 2 cores × 2 threads, OTP 28). Higher is better.</text>
+</svg>
