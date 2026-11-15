@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="378" viewBox="0 0 1010 378" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+  <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c65a3a"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c65a3a" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="1009" height="377" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30" y="36" font-size="16" fill="#1f2328" font-weight="700" text-anchor="start">Sustained writes by partitions (4 writers, max_size 100,000, thousands of puts/s)</text>
+<text x="30" y="86" font-size="13" fill="#59636e" font-weight="700" text-anchor="start">overwrites of existing keys</text>
+<text x="210" y="111" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1 partition</text>
+<rect x="220" y="99" width="271.4" height="17" rx="3" fill="#8c959f"/>
+<text x="497.418" y="112" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">194k/s  (1.00×)</text>
+<text x="210" y="137" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2 partitions</text>
+<rect x="220" y="125" width="465.2" height="17" rx="3" fill="#66b8c4"/>
+<text x="691.22" y="138" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">332k/s  (1.71×)</text>
+<text x="210" y="163" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4 partitions</text>
+<rect x="220" y="151" width="609.1" height="17" rx="3" fill="#0b7285"/>
+<text x="835.14" y="164" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">435k/s  (2.24×)</text>
+<text x="30" y="190" font-size="13" fill="#59636e" font-weight="700" text-anchor="start">new keys, each evicting one</text>
+<text x="210" y="215" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1 partition</text>
+<rect x="220" y="203" width="143.9" height="17" rx="3" fill="#8c959f"/>
+<text x="369.91999999999996" y="216" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">103k/s  (1.00×)</text>
+<text x="210" y="241" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2 partitions</text>
+<rect x="220" y="229" width="216.3" height="17" rx="3" fill="#66b8c4"/>
+<text x="442.286" y="242" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">154k/s  (1.50×)</text>
+<text x="210" y="267" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4 partitions</text>
+<rect x="220" y="255" width="304.5" height="17" rx="3" fill="#0b7285"/>
+<text x="530.4580000000001" y="268" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">217k/s  (2.12×)</text>
+<line x1="220.0" y1="70" x2="220.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="220.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0k</text>
+<line x1="360.0" y1="70" x2="360.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="360.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">100k</text>
+<line x1="500.0" y1="70" x2="500.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="500.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">200k</text>
+<line x1="640.0" y1="70" x2="640.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="640.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">300k</text>
+<line x1="780.0" y1="70" x2="780.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="780.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">400k</text>
+<line x1="920.0" y1="70" x2="920.0" y2="284" stroke="#d0d7de" stroke-width="1"/>
+<text x="920.0" y="302" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">500k</text>
+<text x="30" y="328" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Development laptop (2 cores × 2 threads): writers and maintenance processes share two cores. Mean of 3 runs.</text>
+</svg>

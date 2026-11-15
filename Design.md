@@ -10,7 +10,7 @@ Every cache has three kinds of state, held apart on purpose:
 
 - **The entries table** holds the data. Callers read it and write it directly.
 - **Two buffers** carry news about reads and writes from the callers to the policy. The read buffer may lose some of that news. The write events must not lose any.
-- **The policy** decides what stays and what goes, along with its frequency sketch and expiry index. One process, the maintenance process, owns it. Nothing else touches it, so it needs no locks.
+- **The policy** decides what stays and what goes, along with its frequency sketch and expiry index. One process, the maintenance process, owns it. Nothing else touches it, so it needs no locks. A cache started with `partitions: n` has `n` policies and `n` maintenance processes ([below](#partitions-more-than-one-maintenance-process)).
 
 A hit takes the teal path only: look the key up, then drop a note in the read buffer. Everything gray happens later, in batches, in the maintenance process.
 
@@ -73,7 +73,7 @@ sequenceDiagram
 
 The writer inserts into the table first and then tells the maintenance process. While fewer than 1024 events are waiting, telling it is a plain `send`. Above that, the writer makes a blocking call instead, which slows it to the speed of the maintenance process. Caffeine does the same thing when its write buffer fills: producers spin and yield until the drain catches up.
 
-That backpressure is what keeps a theine cache bounded. Every entry past `max_size` is either counted in `pending` or in the middle of being inserted. So the table never holds more than `max_size + write_hwm + schedulers` entries. In the benchmark, a cache bounded at 1,000,000 peaked at exactly that limit, 1,001,028, and was back at 1,000,000 within a second.
+That backpressure is what keeps a theine cache bounded. Every entry past `max_size` is either counted in `pending` or in the middle of being inserted. So the table never holds more than `max_size + write_hwm + schedulers` entries. In the benchmark, a cache bounded at 1,000,000 peaked at exactly that limit, 1,001,028, and was back at 1,000,000 within a second. With `n` partitions each has its own `write_hwm`, so the limit becomes `max_size + n × write_hwm + writers`. A 4-partition cache peaked at 1,004,023, under its limit of 1,004,100.
 
 ## One process instead of a lock
 
@@ -86,13 +86,36 @@ flowchart LR
     D --> E["5 · evict while<br/>over max_size"] --> F["6 · age the sketch<br/>by one chunk"] --> G["7 · hill-climb the<br/>window size"] --> H["8 · emit<br/>telemetry"]
 ```
 
-The steps follow Caffeine's maintenance order. Every step has a cap, which keeps one pass under a 5 ms budget at a million entries: p99 4.0 ms in the benchmark. Busy readers can't keep the process running all the time either. After a pass of length *d*, the next drain waits at least 3 × *d*. Reads that arrive in that gap overwrite their stripe's oldest slots, which the read buffer allows.
+The steps follow Caffeine's maintenance order. Every step has a cap, which keeps one pass under a 5 ms budget at a million entries: p99 3.95 ms in the benchmark. Busy readers can't keep the process running all the time either. After a pass of length *d*, the next drain waits at least 3 × *d*. Reads that arrive in that gap overwrite their stripe's oldest slots, which the read buffer allows.
+
+## Partitions: more than one maintenance process
+
+One maintenance process applies every write, so its speed is the cache's sustained write ceiling, however many processes are writing. Caffeine also has a single drain, but its work per write is far cheaper ([[BEAM Limitations]]). `partitions: n` (a power of two up to 64) splits the policy across `n` maintenance processes, and everything else stays one cache: one name, one entries table, one `size/1` and `stats/1`, and single-flight loading across every key.
+
+```text
+put:  key ──phash2──► top log2(n) bits ──► partition p
+      id = counter[p] × n + p                 so  id &&& (n − 1) == p
+get:  the entry's id ──► id &&& (n − 1) ──► partition p's read rings   (no hash)
+```
+
+- **A key's partition comes from its hash**, computed once, when the key is written. Each partition has its own id counter, and the partition number sits in the id's low bits. A hit already reads the id from the entry, so it finds the partition with one `band` and never hashes the key. With maintenance paused, a 4-partition hit costs what a 1-partition hit costs: 354 against 355 ns.
+- **Each partition is a whole W-TinyLFU policy** over its share of `max_size`. It has its own window, probation and protected segments, frequency sketch, hill climber, expiry sweep and `write_hwm`, and admission compares a candidate only with a victim from the same partition. Guava's segments split a cache the same way.
+- **The read buffer is split** into `n` groups of rings, one group per partition, so each process drains reads of its own keys only.
+- **A crash restarts one partition.** It rebuilds only the entries whose ids carry its number, while the others keep running ([below](#when-things-crash)).
+- **Reads are sampled at one cache's rate.** Each partition holds 1/n of the keys, so it needs to drain its rings only 1/n as often for every key to be sampled as often as in an unpartitioned cache. This refinement is in progress (task M8.7). In the first build, each partition sampled as often as a whole cache. With one reader on the two-core laptop, that made a hit's p50 up to 1.33× the unpartitioned cache's.
+
+Partitions raise the ceiling for writes spread over many keys, up to the cores the writers leave free. On the two-core laptop, 4 partitions sustained 2.24× one partition's overwrites and 2.12× its evicting new keys ([Benchmarks](Benchmarks#writes)). All writes to one hot key land on that key's partition, so partitioning doesn't help a single hot key.
+
+The costs are:
+- **A minimum share of 10,000 entries per partition**, so a bounded cache needs `max_size ≥ 10,000 × n`.
+- **A lower entry-weight limit**, about `max_size / n`.
+- **A small hit-rate change:** −0.24 to +0.36 points against one partition on the traces where the share qualifies.
 
 ## Versions instead of entry states
 
 Without a global lock, events can arrive out of order. A read can be recorded for a value that has already been replaced, and a delete can race a new `put`. Caffeine handles this with entry states: alive, retired and dead.
 
-theine instead gives **every write a fresh 64-bit id** from an atomic counter:
+theine instead gives **every write a fresh 64-bit id** from an atomic counter. In a partitioned cache, the id's low bits also name the key's partition.
 
 - The read buffer carries ids, so a read of a replaced version is recognised as stale and skipped.
 - Evictions and expirations delete with `:ets.delete_object/2` and the **exact tuple**, never by key alone. If a `put` replaced the entry a moment earlier, the tuple no longer matches and the new value survives. Its own `:put` event is already on the way to the policy.
@@ -132,6 +155,8 @@ order table (ordered_set)                 policy table (set)
 ```
 
 The key is the segment's base plus a sequence number that only ever increases. One integer therefore sorts first by segment and then by recency. The least recent entry of a segment is `:ets.next(order, base)`. Moving an entry to the front is one delete and one insert, O(log n) instead of O(1). The table is private to the maintenance process, so the extra cost lands off the request path and nothing contends for it.
+
+It isn't free, though. On a cache of 100,000 entries, the delete and insert of one move cost about 0.94 µs of the roughly 4 µs the maintenance process spends on an overwrite. Most of that is the cold descent to a random key in the tree. One experiment deferred the delete and left stale rows to be skipped and compacted later. The cleanup cost as much as it saved, so the eager delete stayed.
 
 ## Expiration
 
@@ -174,6 +199,12 @@ Theine.Supervisor (rest_for_one)
 ├── Theine.Owner          holds the ETS tables and atomics; does nothing after start
 ├── Task.Supervisor       async loads and refreshes
 └── Theine.Maintenance    the policy; rebuilt from the entries table on restart
+
+with partitions: n > 1, the last child is instead
+└── Theine.Partitions     one_for_one
+    ├── Theine.Maintenance  partition 0
+    ├── …
+    └── Theine.Maintenance  partition n − 1
 ```
 
-If the maintenance process crashes, only it restarts. The data is still in the `Owner`'s table, so the new process scans that table in chunks and rebuilds the policy. Readers and writers keep working during the scan. Every entry comes back into *probation* with no frequency history, which is a deliberately cold start: with no evidence about which keys are popular, all of them are fair game for eviction. A writer that hits the restart window never crashes, because the rebuild scan picks up its entry anyway.
+If the maintenance process crashes, only it restarts. In a partitioned cache, only the crashed partition restarts and rebuilds its own keys. The data is still in the `Owner`'s table, so the new process scans that table in chunks and rebuilds the policy. Readers and writers keep working during the scan. Every entry comes back into *probation* with no frequency history, which is a deliberately cold start: with no evidence about which keys are popular, all of them are fair game for eviction. A writer that hits the restart window never crashes, because the rebuild scan picks up its entry anyway.

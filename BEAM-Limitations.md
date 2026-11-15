@@ -6,10 +6,10 @@ This page lists each gap that shaped theine, what theine does about it, and what
 
 | The BEAM… | Caffeine relies on… | So theine… | Cost |
 |---|---|---|---|
-| copies a term on every ETS read | handing back a pointer | can't beat ETS, and aims to stay close to it | a bounded hit is 1.4–1.6× an ETS lookup |
+| copies a term on every ETS read | handing back a pointer | can't beat ETS, and aims to stay close to it | a bounded hit is 1.3–1.5× an ETS lookup at p50 |
 | has no mutable objects shared between processes | intrusive linked lists, per-entry fields | keeps LRU order in an ordered ETS table | O(log n) per move instead of O(1), off the hot path |
-| stores only integers in `:atomics` | a ring buffer of references | records version ids, and sends writes as messages | a write costs 5.6–7.4× an ETS insert |
-| runs one process on one core at a time | a lock any thread can take | gives each cache one maintenance process | a ceiling on sustained writes per cache |
+| stores only integers in `:atomics` | a ring buffer of references | records version ids, and sends writes as messages | a write costs 5.8–8.0× an ETS insert |
+| runs one process on one core at a time | a lock any thread can take | gives each cache one maintenance process, or `n` with `partitions: n` | a ceiling on sustained writes per maintenance process |
 | has no relaxed atomics | relaxed and lazy writes to dodge memory fences | uses the fewest atomics ops possible | about 65 ns per op with two readers per core |
 | turns integers ≥ 2⁵⁹ into heap bignums | free 64-bit overflow arithmetic | keeps hash math in 32 bits and order keys below 2⁵⁹ | some care in the code |
 | scans every process when a `persistent_term` changes | — | writes its config once per cache start | many short-lived caches are slow to start |
@@ -19,7 +19,7 @@ This page lists each gap that shaped theine, what theine does about it, and what
 
 `:ets.lookup/2` copies the stored tuple into the caller's heap. Binaries over 64 bytes are the exception: they're reference-counted, so only a pointer is copied. A Java map read, by contrast, just returns a reference. Every Elixir cache is built on ETS, so **none of them can be faster than a raw ETS lookup**. theine's goal is instead stated as a ratio: a hit within 1.5× of `:ets.lookup/2` on a table with the same options.
 
-Caffeine sets its goal the same way. In its own benchmarks, a bounded Caffeine cache reads at about a third of an unbounded `ConcurrentHashMap`'s throughput: 182 M against 560 M ops/s at 8 threads. theine's bounded reads run at 0.59–0.63× raw ETS. That ratio is not better engineering. An ETS lookup (about 205 ns here) is much slower than a Java map read, so a fixed overhead is a smaller fraction of it.
+Caffeine sets its goal the same way. In its own benchmarks, a bounded Caffeine cache reads at about a third of an unbounded `ConcurrentHashMap`'s throughput: 182 M against 560 M ops/s at 8 threads. theine's bounded reads run at 0.62–0.76× raw ETS with four readers. That ratio is not better engineering. An ETS lookup (about 205 ns here) is much slower than a Java map read, so a fixed overhead is a smaller fraction of it.
 
 ## No shared mutable objects
 
@@ -44,26 +44,51 @@ Caffeine's entries are objects with mutable fields: list pointers, access times 
   <img src="https://raw.githubusercontent.com/wiki/wfgilman/theine/images/write-cost.svg" width="900" alt="cost of one write relative to an ETS insert: bare insert plus send 2.8–4.2×, put in bursts 5.6–7.4×, put sustained 16.8–21.1×">
 </p>
 
-On the development laptop, one `send/2` of a write event costs **290–330 ns**, even to a process that never wakes up. The ETS insert it follows costs 145–214 ns. Caffeine's equivalent step is a lock-free append to an array. So in short bursts a theine `put` costs 5.6–7.4× a bare ETS insert, against the project's limit of 10×.
+On the development laptop, one `send/2` of a write event costs **290–330 ns**, even to a process that never wakes up. The ETS insert it follows costs 145–214 ns. Caffeine's equivalent step is a lock-free append to an array. So in short bursts a theine `put` costs 5.8–8.0× a bare ETS insert, against the project's limit of 10×.
 
 ## One process, one core
 
-Erlang processes run one at a time, so a cache's maintenance process uses at most one core however many schedulers there are. Caffeine's maintenance is also single-threaded, under its lock, but its per-write work is much cheaper. On the BEAM, **a single cache has a ceiling on sustained writes**:
+Erlang processes run one at a time, so a maintenance process uses at most one core however many schedulers there are. Caffeine's maintenance is also single-threaded, under its lock, but its per-write work is much cheaper. On the BEAM, **each maintenance process has a ceiling on sustained writes**. With one writer and a full cache of 100,000 entries, it applies:
 
-| workload (development laptop) | sustained |
-|---|---|
-| overwrites, one writer | 245,000–469,000 writes/s |
-| overwrites, four writers in total | 190,000–242,000 writes/s |
-| new keys that each evict one entry | about 96,000 writes/s |
+| write event | cost in the maintenance process | sustained |
+|---|---|---|
+| overwrite of an existing key | about 4.1 µs | about 244,000 writes/s |
+| new key that evicts one entry | about 8.0 µs | about 126,000 writes/s |
 
-A writer that outruns the maintenance process waits for it. That backpressure is deliberate, since it is what keeps the table bounded ([Design](Design#write-events-never-lose-a-write)). Reads are unaffected. If you need more write throughput, **shard**: run several caches and pick one by hash.
+A writer that outruns the maintenance process waits for it. That backpressure is deliberate, since it is what keeps the table bounded ([Design](Design#write-events-never-lose-a-write)). Reads are unaffected.
 
-```elixir
-shard = :erlang.phash2(key, 4)
-Theine.put(:"sessions_#{shard}", key, value)
-```
+### Where a write event's time goes
 
-Each shard has its own policy and sketch. With keys spread evenly by the hash, the hit rate barely changes.
+A profile of the maintenance process found no single hot spot. The time is spread across a few kinds of BEAM operation, each cheap on its own:
+
+| operation (development laptop, OTP 28) | cost | per overwrite | per evicting new key |
+|---|---|---|---|
+| an op on one of the policy's private ETS tables | about 250 ns | 7 | 22 |
+| of those, moving a key in the `ordered_set` LRU order (a delete + an insert) | about 0.94 µs | 1 | 1 or more |
+| a frequency-sketch increment or estimate | about 440 ns | 1 | 3 |
+| receiving the event message | up to 0.56 µs | 1 | 1 |
+| a one-field map update, `%{s \| k: v}` | 150–230 ns | — | — |
+
+The last row is a surprise. On OTP 28 (erts 16.4), updating one field of a map cost 150–230 ns, while updating two fields at once cost 30–50 ns. A plain Erlang module with no theine code reproduces it. Folding the event path's one-field updates into multi-field ones made overwrites about 5% faster.
+
+The tuning milestone that followed (M7) did three things:
+- folded the one-field map updates;
+- stored each key's sketch hash in its policy row;
+- walked the LRU table with one tree descent per step instead of two.
+
+Together these made a write event a few percent cheaper. Tuning can't multiply throughput, because no single step dominates.
+
+### Partitions multiply it
+
+`partitions: n` gives a cache `n` maintenance processes. Each owns the policy for its own keys and applies only their writes ([Design](Design#partitions-more-than-one-maintenance-process)). Four writers on the two-core laptop sustained:
+
+| partitions | overwrites/s | new keys/s | vs 1 partition |
+|---|---|---|---|
+| 1 | 194,000 | 103,000 | 1.00× |
+| 2 | 332,000 | 154,000 | 1.71× / 1.50× |
+| 4 | 435,000 | 217,000 | **2.24× / 2.12×** |
+
+Writers and maintenance processes share the same cores, so the gain is bounded by the cores the writers leave free, not by `n`. Partitioning also doesn't help writes to one hot key, since all of them go to that key's partition.
 
 ## Every nanosecond on the hot path is a BIF call
 

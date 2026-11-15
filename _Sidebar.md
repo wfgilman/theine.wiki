@@ -4,6 +4,7 @@
   * [Read buffer](Design#read-buffer-record-dont-reorder)
   * [Write events](Design#write-events-never-lose-a-write)
   * [Maintenance](Design#one-process-instead-of-a-lock)
+  * [Partitions](Design#partitions-more-than-one-maintenance-process)
   * [W-TinyLFU](Design#eviction-w-tinylfu)
   * [Loading](Design#loading-one-load-per-miss)
 * [[BEAM Limitations]]

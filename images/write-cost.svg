@@ -15,9 +15,9 @@
 <rect x="376.4" y="112" width="38.2" height="20" rx="3" fill="#c9932a" opacity="0.4"/>
 <text x="422.54545454545456" y="127" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">2.8–4.2×</text>
 <text x="288" y="166" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">put/4, bursts of 1,000</text>
-<rect x="300" y="152" width="152.7" height="20" rx="3" fill="#0b7285"/>
-<rect x="452.7" y="152" width="49.1" height="20" rx="3" fill="#0b7285" opacity="0.4"/>
-<text x="509.8181818181818" y="167" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">5.6–7.4×</text>
+<rect x="300" y="152" width="158.2" height="20" rx="3" fill="#0b7285"/>
+<rect x="458.2" y="152" width="60.0" height="20" rx="3" fill="#0b7285" opacity="0.4"/>
+<text x="526.1818181818182" y="167" font-size="12.5" fill="#1f2328" font-weight="600" text-anchor="start">5.8–8.0×</text>
 <text x="288" y="206" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">put/4, sustained</text>
 <rect x="300" y="192" width="458.2" height="20" rx="3" fill="#c65a3a"/>
 <rect x="758.2" y="192" width="117.3" height="20" rx="3" fill="#c65a3a" opacity="0.4"/>

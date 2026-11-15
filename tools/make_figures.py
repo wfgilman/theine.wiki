@@ -70,7 +70,7 @@ def architecture():
     # read buffer
     b.append(box(330, 214, 350, 132, fill="#ffffff", stroke=TEAL, sw=1.5))
     b.append(text(505, 240, "Read buffer", 16, weight="700", anchor="middle"))
-    b.append(text(505, 260, "lossy · one ring per scheduler · :atomics", 12, MUTED, anchor="middle"))
+    b.append(text(505, 260, "lossy · rings per scheduler and partition · :atomics", 12, MUTED, anchor="middle"))
     for r in range(3):
         y = 276 + r * 20
         b.append(text(350, y + 12, f"s{r+1}", 11, MUTED, family=MONO))
@@ -84,9 +84,11 @@ def architecture():
     b.append(text(505, 470, "{:put, key, id, …}  {:removed, key, id}", 12, INK, anchor="middle", family=MONO))
     b.append(text(505, 490, "callers block above write_hwm (1024)", 12, MUTED, anchor="middle"))
     # maintenance
+    b.append(box(772, 132, 220, 382, fill=PANEL, stroke=LINE, sw=1.2))
+    b.append(box(766, 126, 220, 382, fill=PANEL, stroke=LINE, sw=1.2))
     b.append(box(760, 120, 220, 382, fill=PANEL, stroke=INK, sw=1.5))
     b.append(text(870, 148, "Maintenance process", 16, weight="700", anchor="middle"))
-    b.append(text(870, 167, "one GenServer per cache", 12, MUTED, anchor="middle"))
+    b.append(text(870, 167, "one per partition (default 1)", 12, MUTED, anchor="middle"))
     inner = [("Policy · W-TinyLFU", ["window · probation ·", "protected (private ETS)"]),
              ("Frequency sketch", ["4-bit count-min", "in :atomics"]),
              ("Expiry index", ["ordered_set of", "{expires_at, key}"])]
@@ -258,13 +260,22 @@ def hbar_chart(name, title, groups, xmax, ticks, fmt, ref_lines=(), w=1010, labe
 
 def read_throughput():
     C = {"ets": GRAY, "theine_unbounded": TEAL_L, "theine": TEAL, "cachex": AMBER, "nebulex": RUST}
-    data = {"n = 1,000 keys": [("ets", 1.00), ("theine_unbounded", 0.71), ("theine", 0.59), ("cachex", 0.30), ("nebulex", 0.09)],
-            "n = 1,000,000 keys": [("ets", 1.00), ("theine_unbounded", 0.72), ("theine", 0.63), ("cachex", 0.34), ("nebulex", 0.10)]}
+    data = {"n = 1,000 keys": [("ets", 1.00), ("theine_unbounded", 0.70), ("theine", 0.62), ("cachex", 0.30), ("nebulex", 0.09)],
+            "n = 1,000,000 keys": [("ets", 1.00), ("theine_unbounded", 0.75), ("theine", 0.64), ("cachex", 0.34), ("nebulex", 0.11)]}
     groups = [(g, [(s, v, C[s], f"{v:.2f}×") for s, v in items]) for g, items in data.items()]
     hbar_chart("read-throughput.svg", "Read throughput relative to raw :ets.lookup/2 (4 readers, Zipf keys, 3-tuple values)",
                groups, 1.1, [0, 0.25, 0.5, 0.75, 1.0], lambda v: f"{v:g}×",
                ref_lines=[(0.65, "A2 target 0.65×", BROWN)],
-               note="Development laptop (i5-5257U, 2 cores × 2 threads, OTP 28). Higher is better.")
+               note="Development laptop (i5-5257U, 2 cores × 2 threads, OTP 28), final gate 2026-11-13. Higher is better.")
+
+def write_throughput():
+    data = {"overwrites of existing keys": [("1 partition", 193.87, GRAY), ("2 partitions", 332.30, TEAL_L), ("4 partitions", 435.1, TEAL)],
+            "new keys, each evicting one": [("1 partition", 102.8, GRAY), ("2 partitions", 154.49, TEAL_L), ("4 partitions", 217.47, TEAL)]}
+    base = {g: items[0][1] for g, items in data.items()}
+    groups = [(g, [(s, v, c, f"{v:.0f}k/s  ({v/base[g]:.2f}×)") for s, v, c in items]) for g, items in data.items()]
+    hbar_chart("write-throughput.svg", "Sustained writes by partitions (4 writers, max_size 100,000, thousands of puts/s)",
+               groups, 500, [0, 100, 200, 300, 400, 500], lambda v: f"{v:g}k",
+               note="Development laptop (2 cores × 2 threads): writers and maintenance processes share two cores. Mean of 3 runs.")
 
 def hit_cost():
     # approximate per-hit costs measured in isolation (specs/00, 01, 09 decisions)
@@ -303,7 +314,7 @@ def hit_cost():
 def write_cost():
     rows = [(":ets.insert/2", 1.0, 1.0, GRAY, "1×"),
             ("insert + id + send (bare)", 2.8, 4.2, AMBER, "2.8–4.2×"),
-            ("put/4, bursts of 1,000", 5.6, 7.4, TEAL, "5.6–7.4×"),
+            ("put/4, bursts of 1,000", 5.8, 8.0, TEAL, "5.8–8.0×"),
             ("put/4, sustained", 16.8, 21.1, RUST, "16.8–21.1×")]
     w, x0, x1 = 1010, 300, 900
     xmax = 22
@@ -406,5 +417,5 @@ def oltp():
     b.append(text(x0, h - 14, "The axis starts at 25%. ARC figures are from the ARC paper; ARC also keeps ghost entries for evicted keys, theine does not.", 12, MUTED))
     write("oltp.svg", svg(w, h, "\n".join(b)))
 
-architecture(); read_buffer(); wtinylfu(); read_throughput(); hit_cost(); write_cost(); hitrate(); oltp()
+architecture(); read_buffer(); wtinylfu(); read_throughput(); write_throughput(); hit_cost(); write_cost(); hitrate(); oltp()
 print("\n".join(sorted(p.name for p in OUT.iterdir())))

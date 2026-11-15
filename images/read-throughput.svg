@@ -12,11 +12,11 @@
 <rect x="220" y="99" width="636.4" height="17" rx="3" fill="#8c959f"/>
 <text x="862.3636363636363" y="112" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">1.00×</text>
 <text x="210" y="137" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine_unbounded</text>
-<rect x="220" y="125" width="451.8" height="17" rx="3" fill="#66b8c4"/>
-<text x="677.8181818181818" y="138" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.71×</text>
+<rect x="220" y="125" width="445.5" height="17" rx="3" fill="#66b8c4"/>
+<text x="671.4545454545454" y="138" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.70×</text>
 <text x="210" y="163" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine</text>
-<rect x="220" y="151" width="375.5" height="17" rx="3" fill="#0b7285"/>
-<text x="601.4545454545455" y="164" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.59×</text>
+<rect x="220" y="151" width="394.5" height="17" rx="3" fill="#0b7285"/>
+<text x="620.5454545454545" y="164" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.62×</text>
 <text x="210" y="189" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cachex</text>
 <rect x="220" y="177" width="190.9" height="17" rx="3" fill="#c9932a"/>
 <text x="416.9090909090909" y="190" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.30×</text>
@@ -28,17 +28,17 @@
 <rect x="220" y="255" width="636.4" height="17" rx="3" fill="#8c959f"/>
 <text x="862.3636363636363" y="268" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">1.00×</text>
 <text x="210" y="293" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine_unbounded</text>
-<rect x="220" y="281" width="458.2" height="17" rx="3" fill="#66b8c4"/>
-<text x="684.1818181818181" y="294" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.72×</text>
+<rect x="220" y="281" width="477.3" height="17" rx="3" fill="#66b8c4"/>
+<text x="703.2727272727273" y="294" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.75×</text>
 <text x="210" y="319" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">theine</text>
-<rect x="220" y="307" width="400.9" height="17" rx="3" fill="#0b7285"/>
-<text x="626.9090909090909" y="320" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.63×</text>
+<rect x="220" y="307" width="407.3" height="17" rx="3" fill="#0b7285"/>
+<text x="633.2727272727273" y="320" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.64×</text>
 <text x="210" y="345" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cachex</text>
 <rect x="220" y="333" width="216.4" height="17" rx="3" fill="#c9932a"/>
 <text x="442.3636363636364" y="346" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.34×</text>
 <text x="210" y="371" font-size="13" fill="#1f2328" font-weight="normal" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nebulex</text>
-<rect x="220" y="359" width="63.6" height="17" rx="3" fill="#c65a3a"/>
-<text x="289.6363636363636" y="372" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.10×</text>
+<rect x="220" y="359" width="70.0" height="17" rx="3" fill="#c65a3a"/>
+<text x="296.0" y="372" font-size="12" fill="#1f2328" font-weight="600" text-anchor="start">0.11×</text>
 <line x1="220.0" y1="70" x2="220.0" y2="388" stroke="#d0d7de" stroke-width="1"/>
 <text x="220.0" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">0×</text>
 <line x1="379.1" y1="70" x2="379.1" y2="388" stroke="#d0d7de" stroke-width="1"/>
@@ -51,5 +51,5 @@
 <text x="856.3636363636363" y="406" font-size="11.5" fill="#59636e" font-weight="normal" text-anchor="middle">1×</text>
 <line x1="633.6" y1="62" x2="633.6" y2="388" stroke="#7a5230" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="637.6363636363636" y="58" font-size="11.5" fill="#7a5230" font-weight="600" text-anchor="start">A2 target 0.65×</text>
-<text x="30" y="432" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Development laptop (i5-5257U, 2 cores × 2 threads, OTP 28). Higher is better.</text>
+<text x="30" y="432" font-size="12" fill="#59636e" font-weight="normal" text-anchor="start">Development laptop (i5-5257U, 2 cores × 2 threads, OTP 28), final gate 2026-11-13. Higher is better.</text>
 </svg>
